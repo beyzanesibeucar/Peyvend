@@ -3,8 +3,8 @@ import { giftCategories } from '../data/giftDatabase'
 import GiftCard from './GiftCard'
 
 export default function GiftList({
-  matches,
   featuredMatches,
+  rankedMatches,
   isFavorite,
   onToggleFavorite,
   onRefresh,
@@ -15,8 +15,8 @@ export default function GiftList({
   const filteredMatches = useMemo(
     () => activeCategory === 'Tümü'
       ? featuredMatches
-      : matches.filter((gift) => gift.category === activeCategory).slice(0, 3),
-    [activeCategory, featuredMatches, matches],
+      : rankedMatches.filter((gift) => gift.category === activeCategory).slice(0, 4),
+    [activeCategory, featuredMatches, rankedMatches],
   )
 
   return (
@@ -55,25 +55,17 @@ export default function GiftList({
         ))}
       </div>
 
-      {filteredMatches.length ? (
-        <div className="grid gap-4 md:grid-cols-2">
-          {filteredMatches.map((gift, index) => (
-            <GiftCard
-              gift={gift}
-              index={index}
-              isFavorite={isFavorite(gift.id)}
-              onToggleFavorite={onToggleFavorite}
-              key={gift.id}
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="rounded-3xl border border-dashed border-line bg-white p-10 text-center">
-          <span className="text-4xl" aria-hidden="true">🌷</span>
-          <p className="mt-3 font-display text-xl font-semibold text-ink">Bu turda bu kategoriden fikir çıkmadı.</p>
-          <p className="mt-1 text-sm text-muted">Başka bir kategori seçebilir veya yeni öneriler isteyebilirsin.</p>
-        </div>
-      )}
+      <div className="grid gap-4 md:grid-cols-2">
+        {filteredMatches.map((gift, index) => (
+          <GiftCard
+            gift={gift}
+            index={index}
+            isFavorite={isFavorite(gift.id)}
+            onToggleFavorite={onToggleFavorite}
+            key={gift.id}
+          />
+        ))}
+      </div>
     </section>
   )
 }

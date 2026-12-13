@@ -67,8 +67,8 @@ function App() {
   const [hasGeneratedResults, setHasGeneratedResults] = useState(false)
   const resultsRef = useRef(null)
   const {
-    matches,
     featuredMatches,
+    rankedMatches,
     favorites,
     syncFavorites,
     toggleFavorite,
@@ -163,7 +163,6 @@ function App() {
                 <p className="text-xs font-bold tracking-[0.16em] text-terracotta uppercase">Düşünceli olmanın küçük yolu</p>
                 <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">Ona özel bir şey bulalım.</h2>
               </div>
-              <p className="max-w-sm text-sm leading-relaxed text-muted">İlk aklına gelen doğru cevap. Kusursuz olmak zorunda değil, onu anlatması yeterli.</p>
             </div>
 
             {notice && <p className="mb-5 rounded-2xl border border-sage/20 bg-sage-light px-4 py-3 text-sm font-medium text-sage" role="status">{notice}</p>}
@@ -182,8 +181,8 @@ function App() {
                 </div>
               </div>
               <GiftList
-                matches={matches}
                 featuredMatches={featuredMatches}
+                rankedMatches={rankedMatches}
                 isFavorite={isFavorite}
                 onToggleFavorite={toggleFavorite}
                 onRefresh={refreshSuggestions}

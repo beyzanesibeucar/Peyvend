@@ -366,7 +366,7 @@ export default function useGiftMatcher(profile) {
   const [favorites, setFavorites] = useState(getFavorites)
   const [refreshIndex, setRefreshIndex] = useState(0)
 
-  const { matches, featuredMatches } = useMemo(() => {
+  const { matches, featuredMatches, rankedMatches } = useMemo(() => {
     const concepts = analyzeSemanticText(profile)
     const scoredGifts = giftDatabase
       .map((gift) => {
@@ -404,9 +404,10 @@ export default function useGiftMatcher(profile) {
         return [...group.slice(offset), ...group.slice(0, offset)]
       })
     }
+    const rankedMatches = refreshTiedScores(rankedGifts)
     const categoryCounts = new Map()
     const matches = []
-    for (const gift of refreshTiedScores(rankedGifts)) {
+    for (const gift of rankedMatches) {
       const categoryCount = categoryCounts.get(gift.category) || 0
       if (categoryCount >= 2) continue
       matches.push(gift)
@@ -417,6 +418,7 @@ export default function useGiftMatcher(profile) {
     return {
       matches,
       featuredMatches: matches,
+      rankedMatches,
     }
   }, [profile, refreshIndex])
 
@@ -430,6 +432,7 @@ export default function useGiftMatcher(profile) {
   return {
     matches,
     featuredMatches,
+    rankedMatches,
     favorites,
     syncFavorites: setFavorites,
     toggleFavorite,
