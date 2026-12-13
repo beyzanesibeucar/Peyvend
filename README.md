@@ -4,6 +4,11 @@ React ve Vite tabanlı geliştirilmiş, alıcının karakterine, demografik öze
 
 🌐 **Canlı Uygulama:** [https://peyvend.netlify.app](https://peyvend.netlify.app)
 
+## 📸 Ekran Görüntüleri
+<img width="907" height="890" alt="Ekran görüntüsü 2026-12-13 103127" src="https://github.com/user-attachments/assets/2bfde148-cc25-44af-bcda-3d98b5f3a278" />
+<img width="812" height="875" alt="Ekran görüntüsü 2026-12-13 103224" src="https://github.com/user-attachments/assets/a7605358-5f8c-4de4-ae27-37d669da0ea3" />
+<img width="862" height="877" alt="Ekran görüntüsü 2026-12-13 103245" src="https://github.com/user-attachments/assets/9d5a3e85-ea61-495e-8b31-1868f4815115" />
+
 ## 🚀 Özellikler
 
 * ✅ 3 adımlı "Hediye Pusulası" ile çok boyutlu alıcı ve ilişki profili analizi
@@ -18,7 +23,7 @@ React ve Vite tabanlı geliştirilmiş, alıcının karakterine, demografik öze
 
 ```bash
 # Depoyu klonla
-git clone [https://github.com/beyzanesibeucar/peyvend.git](https://github.com/beyzanesibeucar/peyvend.git)
+git clone https://github.com/beyzanesibeucar/peyvend.git
 
 # Proje dizinine gir
 cd peyvend
